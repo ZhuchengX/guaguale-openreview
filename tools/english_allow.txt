@@ -32,6 +32,8 @@ click            # common web word
 # --- names of conferences and journals
 iclr
 icml
+neurips
+colm
 icml's
 acl
 arr              # ACL Rolling Review
