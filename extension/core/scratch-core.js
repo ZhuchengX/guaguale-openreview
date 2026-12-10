@@ -3,8 +3,8 @@
  * Classic script (no modules) so it runs as a Chrome content script and from file://.
  * Exposes globalThis.ORSC.
  *
- * Look: copied from a common US scratch-off ticket (purple-and-gold "Sparkling 7's" style of the California Lottery,
- * looked at in a browser on 2026-12-10, nothing saved): price in the top corner, the game name in big gold letters on the
+ * Look: copied from the layout of a common US scratch-off ticket (purple and gold; looked at in a browser on
+ * 2026-12-10, nothing saved): price in the top corner, the game name in big gold letters on the
  * left, a "YOUR NUMBERS" column of coated spots on the right (here: REVIEWER RATINGS), a "WINNING NUMBERS" box (here:
  * DECISION), a "WIN UP TO …" line, a HOW TO PLAY line, and a white strip with barcode and ticket number. No lottery logo,
  * game name or artwork is copied; everything is drawn here with CSS / canvas / inline SVG. English first, Chinese under it.
