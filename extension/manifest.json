@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "刮刮乐 · OpenReview",
+  "version": "0.3.0",
+  "description": "Covers the result and each reviewer's mark on OpenReview until you scratch them off. 刮开才看到 OpenReview 的结果和每位审稿人的分数。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "刮刮乐 · OpenReview · Settings · 设置",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://openreview.net/*"
+      ],
+      "js": [
+        "lib/confetti.browser.js",
+        "lib/zzfx-lazy.js",
+        "core/strings.js",
+        "core/scratch-core.js",
+        "core/sound.js",
+        "content/detect.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

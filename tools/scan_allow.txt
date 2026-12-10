@@ -1,0 +1,4 @@
+# known false positives: <path glob>::<regex>
+tools/scan_secrets.py::.*
+*::scraper@4x\.png
+LICENSE::(?i)^zhucheng$

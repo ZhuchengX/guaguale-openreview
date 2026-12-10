@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刮刮乐 · OpenReview · Settings · 设置</title>
+<style>
+:root{--bg:#16130f;--card:#221d17;--ink:#f3ead8;--mute:#b3a58f;--line:#3a3127;--red:#c8102e;--gold:#e8b931}
+:root[data-theme="light"]{--bg:#f6f1e6;--card:#fffdf8;--ink:#2b2118;--mute:#7d6f5c;--line:#e6dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 16px 60px;display:grid;grid-template-columns:1fr 360px;gap:22px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
+h1 .theme{margin-left:auto;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:3px 12px;cursor:pointer}
+.lead{grid-column:1/-1;margin:-8px 0 0;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+section h2{margin:0 0 10px;font-size:16px}
+label.row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+label.row:first-of-type{border-top:0}
+label.row small{display:block;color:var(--mute);font-size:12.5px}
+input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}
+select,button,input[type=file]{font:inherit}
+select{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+button.act{background:var(--red);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.music{margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.muted{color:var(--mute);font-size:13px}
+#hist{margin:6px 0 0;padding-left:18px;max-height:180px;overflow:auto;font-size:13px}
+#try{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ok{color:#5fbf6f}
+.zh{display:none} /* English only; the Chinese lines stay in the file */
+h1 .h1zh{display:inline;margin-left:6px;color:var(--mute);font-weight:400}
+h1 .h1zh{font-size:13px}
+#tryHost{min-height:420px}
+</style>
+</head>
+<body>
+<main>
+  <h1>★ <span id="nameMain">刮刮乐 · OpenReview</span><small class="zh h1zh" id="nameSub">Scratch card for OpenReview</small> <button class="theme" id="theme">Light</button></h1>
+  <p class="lead">The result and each reviewer's mark stay hidden until you scratch the card at the bottom right. It runs only on this computer and sends nothing out.
+    <span class="zh">录用结果和每位审稿人的分数先盖住，刮开右下角的彩票才看到；只在本机运行，不联网。</span></p>
+
+  <div>
+    <section>
+      <h2>Settings <span class="zh">开关</span></h2>
+      <label class="row"><input type="checkbox" id="enabled"><span>Turn it on<small>Turn it off to see OpenReview as it is.</small><small class="zh">启用：关掉后 OpenReview 页面原样显示</small></span></label>
+      <label class="row"><input type="checkbox" id="coverScores"><span>Hide each reviewer's mark<small>On the paper page and in your list of papers. One box each.</small><small class="zh">遮住每位审稿人的分数：论文页和作者后台列表都遮，一格一格刮</small></span></label>
+      <label class="row"><input type="checkbox" id="scoresFirst"><span>Marks first, result last<small>The result box opens for scratching after all the marks.</small><small class="zh">先刮分数，再刮结果：分数都刮开以后，结果那格才能刮</small></span></label>
+      <label class="row"><input type="checkbox" id="coverMeta"><span>Also hide the Meta Review<small>The chair's review often gives the result away.</small><small class="zh">也遮住元评审：元评审里常直接写结论</small></span></label>
+      <label class="row"><input type="checkbox" id="sound"><span>Sound<small>A soft sound while you scratch, and a ring when a box opens.</small><small class="zh">音效：刮的时候沙沙声，揭晓时「叮」一声</small></span></label>
+      <label class="row"><input type="checkbox" id="remember"><span>Do not hide what you already scratched<small>If a mark changes later, for example after the rebuttal, it is hidden again and shows "was 6".</small><small class="zh">刮过的下次不再遮：分数变了（比如 rebuttal 后）会重新遮住，并显示「上次 6」</small></span></label>
+      <div class="music">
+        <b>Play my own music when a paper is accepted</b>
+        <div class="zh">录用时放我自己的音乐（比如你手上的《好运来》）</div>
+        <p class="muted">Pick a sound file you have (mp3, m4a or wav, up to 15 MB). It stays in this browser. It plays for 30 seconds when the result opens.
+          <span class="zh">选你电脑上自己有的音频文件（mp3 / m4a / wav，15 MB 以内）。文件只存在这台电脑的浏览器里，录用揭晓时播 30 秒、最后 3 秒渐弱。</span></p>
+        <input type="file" id="musicFile" accept="audio/*">
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="musicName" class="muted">None yet</span>
+          <select id="ownMusicOn"><option value="accept">Only when accepted</option><option value="any">Every time</option><option value="off">Never</option></select>
+          <button class="ghost" id="musicTest">Play</button>
+          <button class="ghost" id="musicClear">Remove</button>
+        </div>
+      </div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Recently opened <span class="zh">最近刮开的</span></h2>
+      <p class="muted" id="histEmpty">Nothing yet. <span class="zh">还没有。</span></p>
+      <ol id="hist"></ol>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="ghost" id="clearRevealed">Hide them all again</button></div>
+    </section>
+  </div>
+
+  <section id="try">
+    <h2 style="align-self:flex-start">Try one here first <span class="zh">先在这里试刮一张</span></h2>
+    <p class="muted" style="margin:-6px 0 0;align-self:flex-start">The marks and the result here are made up. Use it to try the feel and the sound.<span class="zh">分数和结果随机，假的，只用来试手感和音效。</span></p>
+    <div id="tryHost"></div>
+    <button class="act" id="again">Another one</button>
+  </section>
+</main>
+<script src="lib/confetti.browser.js"></script>
+<script src="lib/zzfx-lazy.js"></script>
+<script src="core/strings.js"></script>
+<script src="core/scratch-core.js"></script>
+<script src="core/sound.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

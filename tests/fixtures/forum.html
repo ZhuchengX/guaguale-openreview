@@ -1,0 +1,249 @@
+<!doctype html>
+<!--
+  Hand-written stand-in for an OpenReview forum page, used only by the automated tests.
+  Class names and nesting follow openreview/openreview-web @1172362 (read, not copied):
+  ForumNote.js (.forum-note .forum-title h2.citation_title, .forum-meta .item with .glyphicon-folder-open, .date.item),
+  ForumReply.js (.note[data-id] > .heading h4 strong, .subheading .invitation, .note-content-container .note-content,
+  .note-replies), NoteContent.js (strong.note-content-field "Decision:" + span.note-content-value).
+  Author Console rows follow components/webfield/AuthorConsole.js, NoteMetaReviewStatus.js, NoteSummary.js (same commit).
+  Field names per venue follow openreview/openreview-py @6a160cf (default review form, ACL ARR, TMLR); ICML-style
+  "Overall Recommendation" and the "Preliminary/Final Rating" pair are guesses, not source-checked.
+  Like the real site, the page builds itself with JavaScript after load: header first, replies ~400 ms later,
+  and it navigates client-side (history.pushState) while re-using reply elements.
+  All paper text below is made up.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture forum | OpenReview</title>
+<style>
+body{font:14px/1.5 "Noto Sans",Helvetica,Arial,sans-serif;margin:0;background:#fffaf4;color:#333}
+#nav{background:#8c1b13;color:#fff;padding:8px 16px}
+#nav a{color:#fff;margin-right:14px}
+#content{max-width:980px;margin:0 auto;padding:16px}
+.forum-title h2{font-size:24px;margin:8px 0}
+.forum-meta .item{margin-right:14px;color:#555;font-size:13px}
+.glyphicon{display:inline-block;width:10px;height:10px;background:#bbb;border-radius:2px;margin-right:4px}
+.note{border-left:3px solid #ddd;margin:14px 0;padding:8px 12px;background:#fff}
+.note .heading h4{margin:0 0 4px;font-size:15px}
+.subheading{font-size:12px;color:#777;margin-bottom:6px}
+.invitation{background:#eee;border-radius:3px;padding:1px 6px;margin-right:8px}
+.note-content-field{margin-right:4px}
+.note-replies{margin-left:18px}
+</style>
+</head>
+<body>
+<div id="nav"><b>OpenReview.net</b> &nbsp;
+  <a href="/forum?id=FIXACC01" data-spa id="nav-acc">ACC</a>
+  <a href="/forum?id=FIXREJ01" data-spa id="nav-rej">REJ</a>
+  <a href="/forum?id=FIXNONE1" data-spa id="nav-none">NONE</a>
+  <a href="/forum?id=FIXHDR01" data-spa id="nav-hdr">HDR</a>
+  <a href="/group?id=ICLR.cc/2025/Conference" data-spa id="nav-group">venue page</a>
+  <a href="/forum?id=FIXARR01" data-spa id="nav-arr">ARR</a>
+  <a href="/forum?id=FIXTMLR1" data-spa id="nav-tmlr">TMLR</a>
+  <a href="/forum?id=FIXICML1" data-spa id="nav-icml">ICML</a>
+  <a href="/forum?id=FIXNEU01" data-spa id="nav-neu">NeurIPS</a>
+  <a href="/forum?id=FIXFIN01" data-spa id="nav-fin">FINAL</a>
+  <a href="/group?id=ICLR.cc/2025/Conference/Authors" data-spa id="nav-console">Author Console</a>
+</div>
+<div id="content"><main id="main"><div class="forum-container"></div></main></div>
+<script>
+(function () {
+  const F = {
+    FIXACC01: {
+      title: 'Fixture Paper That Was Accepted', venue: 'ICLR 2025 Oral', date: 'Published: 23 Jan 2025, Last Modified: 02 Mar 2025',
+      replies: [
+        { id: 'DEC_ACC', inv: 'Decision', title: 'Paper Decision', sig: 'Program Chairs', fields: [['Decision', 'Accept (Oral)'], ['Comment', 'The committee recommends acceptance.']],
+          children: [{ id: 'AUTH_THX', inv: 'Official Comment', title: 'Thanks', sig: 'Authors', fields: [['Comment', 'Thank you to the committee!']] }] },
+        { id: 'META_ACC', inv: 'Meta Review', title: 'Meta Review of Submission1234 by Area Chair', sig: 'Area Chair', fields: [['Metareview', 'Strong paper. I recommend acceptance as an oral.'], ['Additional Comments On Reviewer Discussion', 'Reviewers converged.']] },
+        { id: 'REV_A', inv: 'Official Review', title: 'Official Review of Submission1234 by Reviewer aaaa', sig: 'Reviewer aaaa', fields: [['Summary', 'This paper studies X.'], ['Rating', '8: accept, good paper'], ['Confidence', '4']] },
+        { id: 'REV_B', inv: 'Official Review', title: 'Official Review of Submission1234 by Reviewer bbbb', sig: 'Reviewer bbbb', fields: [['Summary', 'I am not convinced.'], ['Rating', '3: reject, not good enough'], ['Confidence', '3']],
+          children: [{ id: 'REB_B', inv: 'Official Comment', title: 'Response to Reviewer bbbb', sig: 'Authors', fields: [['Comment', 'We disagree that the work should be rejected; see new results.']] }] },
+        { id: 'REV_C', inv: 'Official Review', title: 'Official Review of Submission1234 by Reviewer cccc', sig: 'Reviewer cccc', fields: [['Summary', 'Fine.'], ['Rating', '6: marginally above the acceptance threshold'], ['Confidence', '3']] },
+      ],
+    },
+    FIXREJ01: {
+      title: 'Fixture Paper That Was Rejected', venue: 'Submitted to ICLR 2025', date: '01 Oct 2024 (modified: 05 Feb 2025)',
+      replies: [
+        { id: 'DEC_REJ', inv: 'Decision', title: 'Paper Decision', sig: 'Program Chairs', fields: [['Decision', 'Reject'], ['Comment', 'The committee cannot accept this submission.']] },
+        { id: 'META_REJ', inv: 'Meta Review', title: 'Meta Review of Submission5678 by Area Chair', sig: 'Area Chair', fields: [['Metareview', 'Below the bar, reject.']] },
+        { id: 'REV_D', inv: 'Official Review', title: 'Official Review of Submission5678 by Reviewer dddd', sig: 'Reviewer dddd', fields: [['Summary', 'Interesting but incomplete.'], ['Rating', '5: marginally below the acceptance threshold'], ['Confidence', '4']] },
+        { id: 'REV_E', inv: 'Official Review', title: 'Official Review of Submission5678 by Reviewer eeee', sig: 'Reviewer eeee', fields: [['Summary', 'Good idea.'], ['Rating', '6: marginally above the acceptance threshold'], ['Confidence', '2']] },
+      ],
+    },
+    FIXHDR01: {
+      title: 'Fixture Paper Whose Header Says The Result', venue: 'ICLR 2025 Poster', date: 'Published: 23 Jan 2025, Last Modified: 01 Mar 2025',
+      replies: [
+        { id: 'REV_H', inv: 'Official Review', title: 'Official Review of Submission4321 by Reviewer hhhh', sig: 'Reviewer hhhh', fields: [['Summary', 'OK.'], ['Rating', '6: marginally above the acceptance threshold']] },
+      ],
+    },
+    FIXNONE1: {
+      title: 'Fixture Paper Still Under Review', venue: 'Submitted to ICLR 2027', date: '19 Sept 2026 (modified: 20 Nov 2026)',
+      replies: [
+        { id: 'REV_F', inv: 'Official Review', title: 'Official Review of Submission9999 by Reviewer ffff', sig: 'Reviewer ffff', fields: [['Summary', 'Nice.'], ['Rating', '6: marginally above the acceptance threshold']] },
+        { id: 'REV_G', inv: 'Official Review', title: 'Official Review of Submission9999 by Reviewer gggg', sig: 'Reviewer gggg', fields: [['Summary', 'Weak.'], ['Rating', '3: reject, not good enough']] },
+      ],
+    },
+    FIXARR01: {
+      title: 'Fixture Paper In ACL Rolling Review', venue: 'ACL ARR 2025 February Submission', date: '15 Feb 2025 (modified: 20 Apr 2025)',
+      replies: [
+        { id: 'META_ARR', inv: 'Meta Review', title: 'Meta Review of Submission777 by Area Chair', sig: 'Area Chair', fields: [['Metareview', 'Solid work.'], ['Overall Assessment', '4 = Conference: I think this paper could be accepted to an *ACL conference.']] },
+        { id: 'REV_ARR1', inv: 'Official Review', title: 'Official Review of Submission777 by Reviewer a1', sig: 'Reviewer a1', fields: [['Paper Summary', 'Studies X.'], ['Confidence', '4 = Quite sure.'], ['Soundness', '3.5'], ['Overall Assessment', '3.5 = Borderline Conference']] },
+        { id: 'REV_ARR2', inv: 'Official Review', title: 'Official Review of Submission777 by Reviewer a2', sig: 'Reviewer a2', fields: [['Paper Summary', 'Fine.'], ['Overall Assessment', '3 = Findings: I think this paper could be accepted to the Findings of the ACL.']] },
+      ],
+    },
+    FIXTMLR1: {
+      title: 'Fixture Paper At TMLR', venue: 'Accepted by TMLR', date: 'Published: 10 Mar 2025, Last Modified: 10 Mar 2025',
+      replies: [
+        { id: 'DEC_TMLR', inv: 'Decision', title: 'Decision by Action Editors', sig: 'Action Editors', fields: [['Claims And Evidence', 'Yes.'], ['Recommendation', 'Accept with minor revision'], ['Comment', 'Please fix the typos.']] },
+        { id: 'REC_T1', inv: 'Official Recommendation', title: 'Official Recommendation by Reviewer t1', sig: 'Reviewer t1', fields: [['Decision Recommendation', 'Accept'], ['Certifications', '']] },
+        { id: 'REC_T2', inv: 'Official Recommendation', title: 'Official Recommendation by Reviewer t2', sig: 'Reviewer t2', fields: [['Decision Recommendation', 'Leaning Reject']] },
+        { id: 'REV_T1', inv: 'Review', title: 'Review of Paper42 by Reviewer t1', sig: 'Reviewer t1', fields: [['Summary Of Contributions', 'Nice.'], ['Claims And Evidence', 'Yes'], ['Audience', 'Yes']] },
+      ],
+    },
+    FIXICML1: {
+      title: 'Fixture Paper At An ICML-Style Venue', venue: 'ICML 2025 poster', date: 'Published: 01 May 2025, Last Modified: 01 May 2025',
+      replies: [
+        { id: 'DEC_ICML', inv: 'Decision', title: 'Paper Decision', sig: 'Program Chairs', fields: [['Decision', 'Accept (poster)']] },
+        { id: 'REV_I1', inv: 'Official Review', title: 'Official Review by Reviewer i1', sig: 'Reviewer i1', fields: [['Summary', 'Good.'], ['Overall Recommendation', '4: Weak accept (i.e., leaning towards accept, but could also be rejected)']] },
+        { id: 'REV_I2', inv: 'Official Review', title: 'Official Review by Reviewer i2', sig: 'Reviewer i2', fields: [['Summary', 'Okay.'], ['Overall Recommendation', '2: Weak reject']] },
+      ],
+    },
+    FIXNEU01: {
+      title: 'Fixture Paper At NeurIPS', venue: 'NeurIPS 2025 spotlight', date: 'Published: 18 Sept 2025, Last Modified: 30 Oct 2025',
+      replies: [
+        { id: 'DEC_NEU', inv: 'Decision', title: 'Paper Decision', sig: 'Program Chairs', fields: [['Decision', 'Accept (spotlight)']] },
+        { id: 'REV_N1', inv: 'Official Review', title: 'Official Review by Reviewer n1', sig: 'Reviewer n1', fields: [['Summary', 'Good.'], ['Rating', '5: Accept: Technically solid paper, with high impact on at least one sub-area.'], ['Confidence', '4']] },
+      ],
+    },
+    FIXFIN01: {
+      title: 'Fixture Paper With Preliminary And Final Ratings', venue: 'Submitted to Example 2026', date: '01 Jan 2026 (modified: 01 Mar 2026)',
+      replies: [
+        { id: 'REV_P1', inv: 'Official Review', title: 'Official Review by Reviewer p1', sig: 'Reviewer p1', fields: [['Summary', 'Better after rebuttal.'], ['Preliminary Rating', '4: borderline reject'], ['Final Rating', '6: weak accept']] },
+      ],
+    },
+  };
+  // Author Console rows (one per paper)
+  const CONSOLE = [
+    { number: 12, forum: 'FIXCON01', title: 'Console Paper That Was Accepted', venue: 'ICLR 2025 Poster', rec: 'Accept (Poster)', recId: 'DEC_C1',
+      reviews: [['C1_R1', 'Reviewer Abc1', 6, 4], ['C1_R2', 'Reviewer Def2', 8, 3], ['C1_R3', 'Reviewer Ghi3', 5, 4]] },
+    { number: 34, forum: 'FIXCON02', title: 'Console Paper Still Under Review', venue: 'ICLR 2025 Conference Submission', rec: '',
+      reviews: [['C2_R1', 'Reviewer Jkl4', 3, 4], ['C2_R2', 'Reviewer Mno5', 6, 2]] },
+  ];
+  function consoleProgress(p) {
+    const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2);
+    const r = p.reviews.map((x) => x[2]), c = p.reviews.map((x) => x[3]);
+    return `<div class="author-console-reviewer-progress"><h4>${p.reviews.length} Official Reviews Submitted</h4>
+      <ul class="list-unstyled">${p.reviews.map(([id, name, rating, conf]) => `<li><strong>${name}:</strong><span> Rating: ${rating} </span>/ Confidence: ${conf}<br>
+        <a href="/forum?id=${p.forum}&noteId=${id}&referrer=x">Read Official Review</a></li>`).join('')}</ul>
+      <div><span><strong>Average Rating:</strong> ${avg(r)} (Min: ${Math.min(...r)}, Max: ${Math.max(...r)})<br></span>
+        <strong>Average Confidence:</strong> ${avg(c)} (Min: ${Math.min(...c)}, Max: ${Math.max(...c)})</div></div>`;
+  }
+  function consoleSummary(p) {
+    return `<div class="note"><h4><a href="/forum?id=${p.forum}&referrer=x" target="_blank">${p.title}</a></h4>
+      <div class="note-authors">Ann Author, Bo Writer</div>
+      <div class="venue-ithenticate-container"><span class="note-venue">${p.venue}</span></div></div>`;
+  }
+  function consoleDecision(p) {
+    return p.rec ? `<div><h4><strong>${p.venue}</strong></h4><h4>Recommendation:</h4><p><strong>${p.rec}</strong></p>
+      <p><a href="/forum?id=${p.forum}&noteId=${p.recId}" target="_blank">Read</a></p></div>`
+      : `<h4><strong>${p.venue}</strong></h4><h4><strong>No Recommendation</strong></h4>`;
+  }
+  function renderConsole(mobile) {
+    const rows = mobile
+      ? `<div class="author-console-mobile">${CONSOLE.map((p) => `<div class="mobile-paper-container"><span class="mobile-header">Submission #${p.number}</span>
+          ${consoleSummary(p)}<span class="mobile-header">Reviews:</span><div class="mobile-review-summary">${consoleProgress(p)}</div>
+          <span class="mobile-header">Decision:</span>${consoleDecision(p)}</div>`).join('')}</div>`
+      : `<div class="table-container"><table class="console-table table-striped"><thead><tr><th>#</th><th>Paper Summary</th><th>Reviews</th><th>Decision</th></tr></thead>
+          <tbody>${CONSOLE.map((p) => `<tr><td><strong class="note-number">${p.number}</strong></td><td>${consoleSummary(p)}</td><td>${consoleProgress(p)}</td><td>${consoleDecision(p)}</td></tr>`).join('')}</tbody></table></div>`;
+    container().innerHTML = `<h1>ICLR 2025 Conference Author Console</h1><div class="tabs"><a>Your Submissions</a> <a>Author Tasks</a></div>`;
+    setTimeout(() => { container().insertAdjacentHTML('beforeend', rows); probeConsole(); }, 300);
+  }
+  // Probe: on the first frame after the console rows appear, record whether ratings/decisions were visible.
+  function probeConsole() {
+    requestAnimationFrame(() => {
+      const out = { tag: 'console' };
+      const li = document.querySelector('.author-console-reviewer-progress li');
+      const td = document.querySelector('tr:has(.author-console-reviewer-progress) > td:last-child') || document.querySelector('.mobile-paper-container > h4, .mobile-paper-container > div:not(.note):not(.mobile-review-summary)');
+      if (li) out.liVisibility = getComputedStyle(li.querySelector('span')).visibility, out.liColor = getComputedStyle(li).color;
+      if (td) out.decVisibility = getComputedStyle(td.querySelector('strong') || td).visibility;
+      window.__fixture.log.push(out);
+    });
+  }
+  window.__fixture = { log: [], F, CONSOLE };
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const container = () => document.querySelector('.forum-container');
+
+  function noteInner(r) {
+    return `<div class="btn-group-vertical btn-group-xs collapse-controls-v"></div>
+      <div class="heading"><h4><strong>${esc(r.title)}</strong></h4></div>
+      <div class="subheading"><span class="invitation highlight" title="Reply type">${esc(r.inv)}</span><span class="signatures">by ${esc(r.sig)}</span></div>
+      <div class="note-content-container"><div class="note-content">${r.fields.map(([k, v]) =>
+        `<div><strong class="note-content-field disable-tex-rendering">${esc(k)}:</strong> <span class="note-content-value">${esc(v)}</span></div>`).join('')}</div></div>
+      ${r.children ? `<div class="note-replies">${r.children.map((c) => `<div class="note depth-even" data-id="${c.id}">${noteInner(c)}</div>`).join('')}</div>` : ''}`;
+  }
+  function header(f) {
+    return `<div class="forum-note"><div class="forum-title mt-2 mb-2"><h2 class="citation_title">${esc(f.title)}</h2></div>
+      <div class="forum-authors mb-2"><h3>Anonymous authors</h3></div>
+      <div class="clearfix mb-1"><div class="forum-meta">
+        <span class="date item"><span class="glyphicon glyphicon-calendar"></span>${esc(f.date)}</span>
+        <span class="item"><span class="glyphicon glyphicon-folder-open"></span>${esc(f.venue)}</span>
+        <span class="readers item"><span class="glyphicon glyphicon-eye-open"></span>Everyone</span>
+      </div></div>
+      <div class="note-content"><div><strong class="note-content-field">Abstract:</strong> <span class="note-content-value">Made-up abstract.</span></div></div></div>
+      <div class="row forum-replies-container"><div id="forum-replies"></div></div>`;
+  }
+  // Probe: on the first frame after replies appear, record whether decision text is visible.
+  function probe(tag) {
+    requestAnimationFrame(() => {
+      const out = { tag, href: location.href };
+      document.querySelectorAll('.note-content-field').forEach((f) => {
+        if (/^Decision:$/.test(f.textContent.trim())) {
+          const v = f.nextElementSibling; const r = v.getBoundingClientRect();
+          out.decisionVisibility = getComputedStyle(v).visibility; out.decisionHeight = r.height;
+        }
+      });
+      const venue = [...document.querySelectorAll('.forum-meta .item')].find((i) => i.querySelector('.glyphicon-folder-open'));
+      if (venue) { out.venueFontSize = getComputedStyle(venue).fontSize; out.venueVisibility = getComputedStyle(venue).visibility; }
+      window.__fixture.log.push(out);
+    });
+  }
+  function render(id, reuse) {
+    if (/\/Authors$/.test(id || '')) { renderConsole(new URL(location.href).searchParams.get('mobile') === '1'); return; }
+    const f = F[id];
+    if (!f) { container().innerHTML = '<p>venue page (not a forum)</p>'; return; }
+    if (!reuse || !container().querySelector('.forum-note') || !document.getElementById('forum-replies')) {
+      container().innerHTML = header(f);
+      probe('header');
+    } else {
+      const fn = container().querySelector('.forum-note');
+      fn.querySelector('.citation_title').textContent = f.title;
+      const items = fn.querySelectorAll('.forum-meta .item');
+      items[0].lastChild.textContent = f.date; items[1].lastChild.textContent = f.venue;
+      probe('header-reuse');
+    }
+    setTimeout(() => {
+      const box = document.getElementById('forum-replies');
+      const existing = [...box.children];
+      f.replies.forEach((r, i) => {
+        let n = existing[i];
+        if (reuse && n) { n.setAttribute('data-id', r.id); n.innerHTML = noteInner(r); }   // React-style reuse of the element
+        else { n = document.createElement('div'); n.className = 'note depth-odd'; n.setAttribute('data-id', r.id); n.innerHTML = noteInner(r); box.appendChild(n); }
+      });
+      existing.slice(f.replies.length).forEach((n) => n.remove());
+      probe(reuse ? 'replies-reuse' : 'replies');
+    }, reuse ? 120 : 400);
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-spa]'); if (!a) return;
+    e.preventDefault();
+    history.pushState({}, '', a.getAttribute('href'));
+    const id = new URL(location.href).searchParams.get('id');
+    render(id, true);
+  });
+  const id0 = new URL(location.href).searchParams.get('id') || 'FIXACC01';
+  setTimeout(() => render(id0, false), 60);
+})();
+</script>
+</body>
+</html>

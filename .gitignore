@@ -1,0 +1,18 @@
+# test output and local tool paths
+tests/out/
+tests/local.paths.json
+node_modules/
+.DS_Store
+# never publish: personal patterns for the secret scan
+tools/scan_denylist.local.txt
+# internal notes with local paths (kept on this machine)
+research.md
+plan.md
+docs/外观_体彩风格与小刮刀.md
+# paper list built from a third-party list without a licence; a made-up example list is shipped instead
+sim_page/data/papers.js
+*.bak_*
+# test screenshots (run_all.sh --shots); the sim ones show real papers from the unlicensed list
+docs/screens/sim_*.png
+docs/screens/ext_*.png
+docs/screens/_old_red_ticket_*/

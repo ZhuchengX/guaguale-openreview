@@ -1,0 +1,90 @@
+# Words allowed in English text on top of the Longman Defining Vocabulary (the list itself is not in this repository).
+# One word per line, lower case; text after # is the reason. Checked by: node tools/export_english.mjs --check
+
+# --- the one word the tool cannot do without
+scratch          # the action of the whole tool
+scratched
+scratching
+
+# --- OpenReview's own words (people see them on every OpenReview page)
+openreview       # the site's name
+openreview's
+ratings
+recommendation   # field name ("Overall Recommendation", "Decision Recommendation")
+assessment       # field name ("Overall Assessment", ACL ARR)
+preliminary      # field name ("Preliminary Rating")
+meta             # "Meta Review"
+oral             # decision word ("Oral")
+reject           # decision word ("Reject")
+venue            # OpenReview's word for a conference or journal
+published        # "Published:" date line on accepted papers
+rebuttal         # OpenReview's name for the authors' reply stage
+author           # "Author Console"
+console          # "Author Console"
+conference       # OpenReview group names ("ICLR 2025 Conference")
+conferences
+
+submission       # OpenReview's word ("Submission Number")
+reveal           # the card's action word; common on web pages ("click to reveal")
+revealed
+click            # common web word
+
+# --- names of conferences and journals
+iclr
+icml
+icml's
+acl
+arr              # ACL Rolling Review
+tmlr             # Transactions on Machine Learning Research
+
+# --- computer words a person must read to install or test the tool
+chrome           # the web browser
+browser
+browsers
+install
+git
+file
+files
+code
+json
+mb               # file size
+mp               # "mp3"
+wav
+settings         # Chrome's and our page's name for options
+icon
+text
+site
+web
+mode             # Chrome "Developer mode"
+column
+arrow            # Chrome's reload arrow
+repository
+license          # software licence names
+licenses
+localstorage     # browser storage name, shown as is
+
+github           # where the code is kept
+download
+zip              # "Download ZIP" on GitHub
+unzip
+english          # the language name
+
+# --- names of software we borrowed from (see README "What we borrowed")
+canvas
+confetti
+isc
+zzfx
+scratchcard
+unlicense
+peerlens
+agpl
+py
+slayer
+mit
+
+# --- number words printed under numbers on the card, like real tickets
+two
+ten
+
+# --- inflected forms the checker does not know
+shown            # past participle of "show"

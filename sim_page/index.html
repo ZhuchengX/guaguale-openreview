@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenReview 刮刮乐 · 揭晓模拟页</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="brand"><span class="star">★</span> OpenReview 刮刮乐 <span class="tag">揭晓模拟页</span></div>
+  <div class="ctrls" id="ctrls">
+    <div class="seg" id="modeSeg" role="radiogroup" aria-label="揭晓方式">
+      <button data-mode="instant">一次全显示</button>
+      <button data-mode="scratch">刮开</button>
+      <button data-mode="scratch_sound">刮开＋音效</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="samToggle"> 心情打分</label>
+    <button class="ghost" id="settingsBtn">设置</button>
+    <button class="ghost" id="themeBtn">白底</button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-in">
+    <h3>设置</h3>
+    <label class="chk"><input type="checkbox" id="orderFree"> 决定格不锁（可以先刮决定）</label>
+    <label class="chk"><input type="checkbox" id="framingToggle" checked> 显示「假设这是你投的论文」</label>
+    <div class="music">
+      <b>录用时放我自己的音乐</b>（比如你手上的《好运来》）
+      <p class="muted">选本机上你自己有的音频文件，只存在这个浏览器里；只在「刮开＋音效」时、录用揭晓后放 30 秒。</p>
+      <input type="file" id="musicFile" accept="audio/*">
+      <div class="row"><span id="musicName" class="muted">还没选</span><button class="ghost" id="musicClear">删掉</button></div>
+    </div>
+    <div class="logs">
+      <b>记录</b> <span id="logCount" class="muted"></span>
+      <div class="row"><button class="ghost" id="exportBtn">导出 JSON</button><button class="ghost" id="clearBtn">清空记录</button></div>
+      <p class="muted">记录只存在这个浏览器里（localStorage），不上传。</p>
+    </div>
+    <button class="act" id="drawerClose">好了</button>
+  </div>
+</div>
+
+<main class="stage" id="stage">
+  <article class="paper" id="paper">
+    <p class="framing" id="framing">假设这是你投的论文，结果今天公布。</p>
+    <div class="venue">ICLR 2025 · 投稿 <span id="paperNo"></span></div>
+    <h1 id="pTitle"></h1>
+    <div class="chips" id="pChips"></div>
+    <div class="abs" id="pAbs"></div>
+    <button class="link" id="absMore">展开摘要</button>
+  </article>
+
+  <aside class="side">
+    <section class="sam" id="samPre" hidden>
+      <h3>揭晓前</h3>
+      <div class="q"><div class="qh"><span>你猜它被录用的可能有多大</span><b><span id="predV">50</span>%</b></div><input type="range" id="pred" min="0" max="100" value="50" aria-label="你猜它被录用的可能有多大"><div class="qends"><span>肯定不中</span><span>肯定中</span></div></div>
+      <div class="q"><div class="qh"><span>此刻心情</span><b><span id="preValV">5</span></b></div><input type="range" id="preVal" min="1" max="9" value="5" aria-label="此刻心情"><div class="qends"><span>很差</span><span>很好</span></div></div>
+      <div class="q"><div class="qh"><span>此刻紧张程度</span><b><span id="preAroV">5</span></b></div><input type="range" id="preAro" min="1" max="9" value="5" aria-label="此刻紧张程度"><div class="qends"><span>很平静</span><span>很紧张</span></div></div>
+      <button class="act" id="startBtn">开始揭晓</button>
+    </section>
+    <div id="ticketHost" class="ticket-host"></div>
+    <p class="scale-note" id="scaleNote">ICLR 2025 审稿分只有 1、3、5、6、8、10 六档；6 分以上偏向录用。</p>
+    <section class="sam" id="samPost" hidden>
+      <h3>揭晓后</h3>
+      <div class="q"><div class="qh"><span>此刻心情</span><b><span id="postValV">5</span></b></div><input type="range" id="postVal" min="1" max="9" value="5" aria-label="此刻心情"><div class="qends"><span>很差</span><span>很好</span></div></div>
+      <div class="q"><div class="qh"><span>此刻紧张程度</span><b><span id="postAroV">5</span></b></div><input type="range" id="postAro" min="1" max="9" value="5" aria-label="此刻紧张程度"><div class="qends"><span>很平静</span><span>很紧张</span></div></div>
+      <button class="act" id="submitPost">提交</button>
+    </section>
+    <div class="next" id="nextWrap" hidden>
+      <button class="act" id="nextBtn">下一篇</button>
+      <a class="link" id="forumLink" target="_blank" rel="noopener">去 OpenReview 看原页</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">素材：24 篇 ICLR 2025 投稿（12 篇录用、12 篇没录用），来自 OpenReview 已公开的决定；不含作者。</footer>
+
+<script src="data/papers.example.js"></script>
+<script src="data/papers.js"></script>
+<script src="../extension/lib/confetti.browser.js"></script>
+<script src="../extension/lib/zzfx-lazy.js"></script>
+<script src="../extension/core/strings.js"></script>
+<script src="../extension/core/scratch-core.js"></script>
+<script src="../extension/core/sound.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>
